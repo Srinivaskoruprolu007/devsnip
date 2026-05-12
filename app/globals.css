@@ -1,26 +1,192 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+	--font-sans: var(--font-dm-sans);
+	--font-display: var(--font-syne);
+	--font-mono: var(--font-geist-mono);
+
+	/* ── Backgrounds ── */
+	--color-void: #100f0d;
+	--color-base: #161512;
+	--color-raised: #1c1a17;
+	--color-elevated: #232119;
+	--color-overlay: #2a2825;
+
+	/* ── Borders ── */
+	--color-bd-1: #252320;
+	--color-bd-2: #302e2a;
+	--color-bd-3: #3d3a35;
+
+	/* ── Text ── */
+	--color-tx-1: #e8e2d5;
+	--color-tx-2: #9b9590;
+	--color-tx-3: #5c5852;
+	--color-tx-4: #3a3733;
+
+	/* ── Primary accent — electric mint ── */
+	--color-green: #4aff91;
+	--color-green-2: #2ecc6e;
+	--color-green-3: #1a8a4a;
+	--color-green-bg: #071a0f;
+	--color-green-bd: #0e3020;
+
+	/* ── Syntax palette (semantic) ── */
+	--color-blue: #7dbbff;
+	--color-blue-bg: #071628;
+	--color-blue-bd: #0e2a4a;
+
+	--color-orange: #ff9e64;
+	--color-orange-bg: #1c0e04;
+	--color-orange-bd: #3a2010;
+
+	--color-red: #ff6b6b;
+	--color-red-bg: #1c0808;
+	--color-red-bd: #3a1212;
+
+	--color-purple: #c897f0;
+	--color-purple-bg: #160c20;
+
+	--color-yellow: #f5c842;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── Animations ── */
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes slide-in-right {
+	from {
+		opacity: 0;
+		transform: translateX(-6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+@keyframes scale-in {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@keyframes cursor-blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0;
+	}
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+	--animate-fade-up: fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+	--animate-fade-in: fade-in 0.2s ease both;
+	--animate-slide-in-right: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1)
+		both;
+	--animate-scale-in: scale-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Base ── */
+html {
+	color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+	background-color: var(--color-base);
+	color: var(--color-tx-1);
+}
+
+/* ── Focus ring ── */
+:focus-visible {
+	outline: 1.5px solid var(--color-green);
+	outline-offset: 2px;
+	border-radius: 3px;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+	width: 5px;
+	height: 5px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--color-bd-3);
+	border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--color-tx-3);
+}
+
+/* ── Selection ── */
+::selection {
+	background: rgba(74, 255, 145, 0.2);
+	color: var(--color-tx-1);
+}
+
+/* ── CodeMirror overrides ── */
+.cm-editor {
+	height: 100% !important;
+}
+.cm-editor.cm-focused {
+	outline: none !important;
+}
+.cm-scroller {
+	font-family: var(--font-mono) !important;
+	font-size: 13px !important;
+	line-height: 1.75 !important;
+}
+.cm-gutters {
+	background: var(--color-void) !important;
+	border-right: 1px solid var(--color-bd-1) !important;
+	min-width: 48px !important;
+}
+.cm-lineNumbers .cm-gutterElement {
+	color: var(--color-tx-4) !important;
+	padding: 0 14px 0 8px !important;
+	font-size: 11px !important;
+	user-select: none !important;
+}
+.cm-activeLine {
+	background: rgba(255, 255, 255, 0.025) !important;
+}
+.cm-activeLineGutter {
+	background: rgba(255, 255, 255, 0.03) !important;
+	color: var(--color-tx-3) !important;
+}
+.cm-cursor {
+	border-left: 2px solid var(--color-green) !important;
+}
+.cm-selectionBackground {
+	background: rgba(74, 255, 145, 0.15) !important;
+}
+.cm-foldGutter .cm-gutterElement {
+	color: var(--color-tx-4) !important;
+}
+.cm-tooltip {
+	background: var(--color-elevated) !important;
+	border: 1px solid var(--color-bd-2) !important;
+	border-radius: 6px !important;
+	color: var(--color-tx-1) !important;
 }
